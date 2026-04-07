@@ -93,10 +93,10 @@ def perform_experiments_bfts(config_path: str):
 
     def create_exec_callback(status_obj):
         def exec_callback(*args, **kwargs):
-            status_obj.update("[magenta]Executing code...")
-            res = interpreter.run(*args, **kwargs)
+            # Code runs in worker processes (see parallel_agent._process_node_wrapper);
+            # this callback is unused by ParallelAgent.step but kept for API compatibility.
             status_obj.update("[green]Generating code...")
-            return res
+            return None
 
         return exec_callback
 

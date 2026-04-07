@@ -1,3 +1,8 @@
+# Core runtime (GPU users may prefer conda-installed PyTorch; see README)
+torch
+torchvision
+psutil
+
 # LLM APIs
 anthropic
 backoff
